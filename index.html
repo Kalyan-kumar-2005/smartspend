@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>SmartSpend - Personal Finance Intelligence</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">S</div>
+                <span class="logo-text">SmartSpend</span>
+            </div>
+            <div class="nav-links">
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+                <a href="#expenses" class="nav-link">Expenses</a>
+                <a href="#insights" class="nav-link">Insights</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <!-- Hero Section / Dashboard Overview -->
+        <section id="dashboard" class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Master Your <span class="gradient-text">Financial Future</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Experience enterprise-grade financial analytics. Track expenses, analyze spending patterns, 
+                    and gain actionable insights, all in one powerful platform.
+                </p>
+            </div>
+
+            <!-- Key Metrics Cards -->
+            <div class="metrics-grid">
+                <!-- Total Balance Card -->
+                <div class="metric-card primary-card">
+                    <div class="card-header">
+                        <h3>Total Spent</h3>
+                        <div class="card-icon">💰</div>
+                    </div>
+                    <div class="metric-value" id="total-spent">$0.00</div>
+                    <div class="metric-change" id="avg-daily">
+                        <span class="change-text">Avg: $0.00/day</span>
+                    </div>
+                </div>
+
+                <!-- Health Score Card -->
+                <div class="metric-card health-card">
+                    <div class="card-header">
+                        <h3>Health Score</h3>
+                        <div class="card-icon">📊</div>
+                    </div>
+                    <div class="health-score-wrapper">
+                        <div class="health-score-circle" id="health-score-circle">
+                            <span class="health-score-value" id="health-score-value">0</span>
+                        </div>
+                    </div>
+                    <div class="health-status" id="health-status">Calculating...</div>
+                </div>
+
+                <!-- Top Category Card -->
+                <div class="metric-card category-card">
+                    <div class="card-header">
+                        <h3>Top Category</h3>
+                        <div class="card-icon">🏆</div>
+                    </div>
+                    <div class="top-category-name" id="top-category">No data</div>
+                    <div class="top-category-amount" id="top-category-amount">$0.00</div>
+                </div>
+
+                <!-- Expense Count Card -->
+                <div class="metric-card count-card">
+                    <div class="card-header">
+                        <h3>Transactions</h3>
+                        <div class="card-icon">📝</div>
+                    </div>
+                    <div class="metric-value" id="expense-count">0</div>
+                    <div class="metric-label">This Month</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Expense Management Section -->
+        <section id="expenses" class="content-section">
+            <div class="section-header">
+                <h2>Expense Management</h2>
+                <p>Add, edit, and track your expenses in real-time</p>
+            </div>
+
+            <div class="content-grid">
+                <!-- Add Expense Form -->
+                <div class="content-card form-card">
+                    <div class="card-title">
+                        <h3>➕ Add New Expense</h3>
+                    </div>
+                    <form id="expense-form" class="expense-form">
+                        <div class="form-group">
+                            <label for="title">Title</label>
+                            <input type="text" id="title" name="title" required placeholder="e.g., Grocery Shopping">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="amount">Amount</label>
+                                <input type="number" id="amount" name="amount" step="0.01" min="0.01" required placeholder="0.00">
+                            </div>
+                            <div class="form-group">
+                                <label for="category">Category</label>
+                                <select id="category" name="category" required>
+                                    <option value="">Select category</option>
+                                    <option value="Food">Food</option>
+                                    <option value="Transportation">Transportation</option>
+                                    <option value="Shopping">Shopping</option>
+                                    <option value="Bills">Bills</option>
+                                    <option value="Entertainment">Entertainment</option>
+                                    <option value="Healthcare">Healthcare</option>
+                                    <option value="Education">Education</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <span>Add Expense</span>
+                            <span class="btn-icon">→</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Expenses List -->
+                <div class="content-card list-card">
+                    <div class="card-title">
+                        <h3>📋 Recent Transactions</h3>
+                        <span class="transaction-count" id="transaction-count-badge">0</span>
+                    </div>
+                    <div id="expenses-list" class="expenses-list">
+                        <div class="empty-state">
+                            <div class="empty-icon">📭</div>
+                            <p>No expenses yet</p>
+                            <p class="empty-subtitle">Add your first expense to get started</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Insights Section -->
+        <section id="insights" class="content-section">
+            <div class="section-header">
+                <h2>Insights & Analysis</h2>
+                <p>Intelligent insights to improve your financial health</p>
+            </div>
+
+            <div class="insights-grid">
+                <!-- Spending Health Insights -->
+                <div class="content-card insights-card">
+                    <div class="card-title">
+                        <h3>💡 Spending Health Analysis</h3>
+                    </div>
+                    <div id="health-insights" class="insights-content">
+                        <div class="loading-state">
+                            <div class="spinner"></div>
+                            <p>Loading insights...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Breakdown -->
+                <div class="content-card breakdown-card">
+                    <div class="card-title">
+                        <h3>📊 Category Breakdown</h3>
+                    </div>
+                    <div id="category-breakdown" class="category-breakdown">
+                        <div class="loading-state">
+                            <div class="spinner"></div>
+                            <p>Loading breakdown...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Monthly Trend -->
+                <div class="content-card trend-card">
+                    <div class="card-title">
+                        <h3>📈 Monthly Trend</h3>
+                    </div>
+                    <div id="monthly-trend" class="trend-content">
+                        <div class="loading-state">
+                            <div class="spinner"></div>
+                            <p>Loading trend data...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Edit Expense Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Expense</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="edit-form" class="expense-form">
+                <input type="hidden" id="edit-id">
+                <div class="form-group">
+                    <label for="edit-title">Title</label>
+                    <input type="text" id="edit-title" name="title" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-amount">Amount</label>
+                        <input type="number" id="edit-amount" name="amount" step="0.01" min="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-category">Category</label>
+                        <select id="edit-category" name="category" required>
+                            <option value="Food">Food</option>
+                            <option value="Transportation">Transportation</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Education">Education</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="edit-date">Date</label>
+                    <input type="date" id="edit-date" name="date" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Update Expense</button>
+                    <button type="button" class="btn btn-secondary" id="cancel-edit">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
